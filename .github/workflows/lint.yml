@@ -1,4 +1,3 @@
-```yaml
 name: Lint Code
 
 "on":
@@ -32,7 +31,11 @@ jobs:
 
       - name: Run Python Linter
         run: |
-          find . -name "*.py" -not -path "*/migrations/*" -exec flake8 {} +
+          find . -type f -name "*.py" \
+          -not -path "*/migrations/*" \
+          -not -path "*/djangoenv/*" \
+          -not -path "*/node_modules/*" \
+          -exec flake8 {} +
 
       - name: Python Lint Success
         run: echo "Linted all Python files successfully"
@@ -59,4 +62,3 @@ jobs:
 
       - name: JavaScript Lint Success
         run: echo "Linted all JavaScript files successfully"
-```
