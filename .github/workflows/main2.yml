@@ -30,6 +30,8 @@ jobs:
         run: |
           find . -type f -name "*.py" \
             -not -path "*/migrations/*" \
+            -not -path "*/djangoenv/*" \
+            -not -path "*/node_modules/*" \
             -exec flake8 {} +
           echo "Linted all Python files successfully"
 
